@@ -1,0 +1,15 @@
+== tiny database ==
+Q1 newest order first              PASS
+Q2 country totals 2025             PASS
+Q3 above-average spenders          PASS
+Q4 best seller by quantity         PASS
+Q5 months of 2025, no cancelled    PASS
+Q6 never ordered                   PASS
+== full database ==
+Q1 vs python                       PASS
+Q2 vs python                       PASS
+Q3 vs python                       PASS
+Q4 vs python                       PASS
+Q5 vs python                       PASS
+Q6 vs python                       PASS
+ALL PASS

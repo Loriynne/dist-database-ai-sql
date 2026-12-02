@@ -1,0 +1,13 @@
+Row counts: {'customers': 5000, 'products': 500, 'orders': 200000, 'order_items': 597020}
+foreign_key_check rows: 0
+negative price/qty/total: 0 0 0
+order dates outside range: 0
+order before customer signup: 0
+orders whose total != sum(items): 0
+orders with no items: 0
+share of orders from top 500 customers (10%): 50.3%
+share of items from top 20 products: 29.6%
+cancelled share: 2.02%
+customers with no orders: 5.00%
+NULLs: phone 1510 shipped_date 9600
+extra indexes (non-auto): []

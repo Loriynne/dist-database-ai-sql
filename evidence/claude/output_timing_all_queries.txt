@@ -1,0 +1,6 @@
+Q1  median      49.2 ms
+Q2  median      44.7 ms
+Q3  median      99.2 ms
+Q4  median     387.2 ms
+Q5  median      45.1 ms
+Q6  median    3457.8 ms

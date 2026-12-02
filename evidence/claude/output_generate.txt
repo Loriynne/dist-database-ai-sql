@@ -1,0 +1,5 @@
+customers         5000 rows
+products           500 rows
+orders          200000 rows
+order_items     597020 rows
+done in 2.8 s

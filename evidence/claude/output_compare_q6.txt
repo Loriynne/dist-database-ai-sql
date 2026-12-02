@@ -1,0 +1,26 @@
+Python 3.13.18, SQLite 3.53.1
+reference rows: 250
+
+original (NOT EXISTS)        same rows: True  median    3420.1 ms
+       SCAN c
+       CORRELATED SCALAR SUBQUERY 1
+       SCAN o
+original + index             same rows: True  median       2.1 ms
+       SCAN c
+       CORRELATED SCALAR SUBQUERY 1
+       SEARCH o USING COVERING INDEX idx_orders_customer (customer_id=?)
+rewrite NOT IN               same rows: True  median      47.9 ms
+       SCAN c
+       LIST SUBQUERY 1
+       SCAN orders
+       CREATE BLOOM FILTER
+rewrite NOT IN + index       same rows: True  median       1.4 ms
+       SCAN c
+       USING INDEX idx_orders_customer FOR IN-OPERATOR
+rewrite LEFT JOIN            same rows: True  median     181.1 ms
+       SCAN c
+       BLOOM FILTER ON o (customer_id=?)
+       SEARCH o USING AUTOMATIC COVERING INDEX (customer_id=?) LEFT-JOIN
+rewrite LEFT JOIN + index    same rows: True  median      18.1 ms
+       SCAN c
+       SEARCH o USING COVERING INDEX idx_orders_customer (customer_id=?) LEFT-JOIN
