@@ -3,7 +3,7 @@
 ## 1. Experiment Information
 
 - AI Tool: ChatGPT
-- Model: To be confirmed
+- Model: GPT-6.2 (self-reported in the original conversation; historical model version not independently verified)
 - Date: December 5, 2026
 - Python Version: 3.13.5
 - SQLite Version: 3.49.1
@@ -275,4 +275,4 @@ correctness testing before implementation.
 ## 13. Time Spent
 
 - Index creation time: 186.017 ms
-- Total experiment duration: To be recorded.
+- Total experiment duration: Not recorded.

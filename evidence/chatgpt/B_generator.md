@@ -3,7 +3,7 @@
 ## 1. Experiment Information
 
 - AI Tool: ChatGPT
-- Model: To be confirmed
+- Model: GPT-6.2 (self-reported in the original conversation; historical model version not independently verified)
 - Date: December 4, 2026
 - Database Engine: SQLite
 - Programming Language: Python 3.13.5
@@ -179,4 +179,4 @@ for every subsequent analytical requirement.
 ## 9. Time Spent
 
 - Script execution time: 7.2563633 seconds
-- Total experiment duration: To be recorded
+- Total experiment duration: Not recorded.

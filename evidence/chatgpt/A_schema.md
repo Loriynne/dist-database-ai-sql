@@ -3,7 +3,7 @@
 ## 1. Experiment Information
 
 - AI Tool: ChatGPT
-- Model: To be confirmed
+- Model: GPT-6.2 (self-reported in the original conversation; historical model version not independently verified)
 - Date: December 4, 2026
 - Database Engine: SQLite
 - Objective: Generate a relational database schema for an online shop.
@@ -178,4 +178,4 @@ designs before implementation.
 
 ## 9. Time Spent
 
-To be recorded based on actual experiment duration.
+The exact experiment duration was not recorded.
