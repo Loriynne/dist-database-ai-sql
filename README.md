@@ -84,5 +84,5 @@ Absolute times differ between machines and only compare within one machine. A di
 
 - **Claude** (claude.ai, Claude Sonnet 5.5, Loriynne) and **ChatGPT** (Sammani; the model reported itself as GPT-6.2, which we could not verify) are the objects of the experiment. Their prompts and answers are in `evidence/`.
 - Claude was run twice. The reference run was done in the planning session, which already had the project context. The clean run was done by a new Claude agent started from that session (details in `evidence/claude_clean/README.md`), and it is not a clean chat typed by hand.
-- Claude was also used to help organize, condense and edit the report and this README. We reviewed the text and are responsible for it.
+- Claude was also used to help to translate and condense the report and the readme
 - Every query was checked on a tiny database with known answers and against a plain-Python calculation on the full database.
