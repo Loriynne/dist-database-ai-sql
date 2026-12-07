@@ -40,7 +40,7 @@ None were sent.
 - `PRAGMA foreign_key_check` returns 0 rows after the load (`output_checks.txt`).
 - No extra indexes exist beyond the automatic ones (`checks.py` prints `[]`).
 
-## What is good, and what is weak (use in Part C)
+## What is good, and what is weak
 
-- Good: integer cents avoid rounding errors with money; separate `addresses` and `categories` tables remove the city-to-country dependency that the reference run had; no stored order total, so no total can disagree with its items.
+- Good: integer cents avoid rounding errors with money; separate `addresses` and `categories` tables move the address data out of `customers` and the category names out of `products`, but the city-to-country dependency still exists inside `addresses` (see below); no stored order total, so no total can disagree with its items.
 - Weak or debatable: `addresses.city`, `state` and `postal_code` still depend on each other (a transitive dependency), so strict third normal form would need one more table; `order_date` is TEXT with a time part, so date filters must use `>=` and `<` (see Prompt C).

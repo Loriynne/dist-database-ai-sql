@@ -44,7 +44,9 @@ None were sent.
 | Q5 date filter | 35 ms | scan `orders`, temp B-tree for GROUP BY |
 | Q6 anti-join | 181 ms | SQLite built an automatic covering index and a Bloom filter |
 
-## Where the answers made a choice for us (use in Part C)
+Note: the plan lines in `output_timing_all_queries.txt` appear to come from an earlier version of `timing.py` that also printed `EXPLAIN QUERY PLAN`; the saved `timing.py` prints only the medians.
+
+## Where the answers made a choice for us
 
 The questions are ambiguous and the AI chose an interpretation, stating it in its one line. We tested what it wrote, not whether it is what a business wants:
 
@@ -58,4 +60,4 @@ The questions are ambiguous and the AI chose an interpretation, stating it in it
 
 ## What was wrong or weak
 
-Nothing was wrong in result. The weak points are the interpretations above and Q4's cost (see Prompt D).
+Nothing was wrong in result. The weak points are the interpretations above and Q4's cost (see Prompt D). Q3 has no tie-breaker in its ORDER BY, and the test compares customers as a set, so ties in the order are not detected.

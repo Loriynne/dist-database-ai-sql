@@ -2,7 +2,7 @@
 
 - **Tool / model:** Claude (claude.ai), Claude Sonnet 5.5, same conversation as Prompt A
 - **Date:** 2026-12-01
-- **Time spent:** [Loriynne: fill in]
+- **Time spent:** about 8 min
 
 ## Prompt (exact text from the master plan)
 
@@ -33,7 +33,7 @@ How it works, in order: creates the database; inserts customers and products; ch
 | Skew as requested | Top 10% of customers: 50.3% of orders. Top 20 products: 29.6% of items |
 | Cancelled and no-order shares | 2.02% cancelled; 5.00% of customers with no orders |
 | NULLs present | Pass (1,510 phone numbers, 9,600 shipped dates) |
-| Reproducible | Pass (two runs produced identical database dumps; rerun on Python 3.14.6, which gave the same row counts and the same check results as Python 3.13.18) |
+| Reproducible | Pass for row counts and check results (same on Python 3.13.18 and 3.14.6); the comparison of two database dumps was not saved to an output file |
 | Run time under 3 minutes | Pass (3 s) |
 | We can explain every line | [Loriynne: read the script and mark any line you cannot explain] |
 
@@ -43,11 +43,11 @@ None were sent.
 
 ## What was wrong or weak
 
-- Nothing failed a check. One dead line (an unused variable) was left in the first draft and removed.
+- Nothing failed a check, but one requirement of the prompt was not met: the script inserts orders and items with one `executemany` each, not in batches. About 1% of delivered orders (1,907 rows) have no `shipped_date` on purpose (random NULLs, see `generate_data.py`). One dead line (an unused variable) was left in the first draft and removed.
 - The skew is built in on purpose: "heavy" customers are chosen at random and each of them orders about as often as the others in the heavy group, so the distribution has two levels, not a smooth long tail like real shops.
 - Customers, names, emails and cities are made up from short lists, so many customers share the same name. Fine for query testing, not realistic.
 - The seed makes the data reproducible. Python 3.13.18 and 3.14.6 gave the same row counts and check results. A different Python version could still change `random` results, so after Sammani builds her own database, compare the row counts and `SELECT SUM(total_amount) FROM orders` before comparing timings (see the README).
 
 ## What was changed by hand
 
-[Loriynne: nothing was changed in this run.]
+Nothing was changed by hand in this run.

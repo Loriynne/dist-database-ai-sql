@@ -2,7 +2,7 @@
 
 - **Tool / model:** Claude (claude.ai), Claude Sonnet 5.5
 - **Date:** 2026-12-01
-- **Time spent:** [Loriynne: fill in]
+- **Time spent:** about 15 min
 
 ## Query chosen
 
@@ -43,9 +43,9 @@ CREATE INDEX idx_orders_customer ON orders(customer_id);
 
 It lets SQLite look up the orders of one customer directly instead of scanning the table. It also helps any other query that filters or joins on `orders.customer_id`, such as Q2 and Q3.
 
-## Test (`compare.py`, output in `output_compare_q6.txt`)
+## Test (`compare.py`)
 
-Every version returns the same 250 rows (compared as sorted lists). Median of 4 runs after discarding the first. Final timing machine: Python 3.14.6, SQLite 3.50.4, Loriynne's notebook. (A first run in Claude's test environment, Python 3.13.18 and SQLite 3.53.1, gave the same query plans and the same ranking of the versions, with different absolute times.)
+Every version returns the same 250 rows (compared as sorted lists). Median of 4 runs after discarding the first. Final timing machine: Python 3.14.6, SQLite 3.50.4, Loriynne's notebook. (A first run in Claude's test environment, Python 3.13.18 and SQLite 3.53.1, gave the same query plans and the same ranking of the versions, with different absolute times.) The raw output of the notebook run is not included in this folder; `output_compare_q6.txt` is the Claude workspace run.
 
 | Version | Median | Query plan |
 | --- | --- | --- |
@@ -60,8 +60,8 @@ Every version returns the same 250 rows (compared as sorted lists). Median of 4 
 
 - **The index made the biggest difference** (5,280 ms to 3.8 ms with the original query, about 1,400 times faster). The rewrite alone gave about a 100 times speed-up (5,280 ms to 53 ms), because evaluating the subquery once avoids repeated scans. The two together were fastest (2.8 ms, about 1,900 times faster than the original).
 - The original query was slow because of the missing index on a foreign key. The AI's rewrite helps, but the real problem is access path, not the way the SQL is written.
-- **Cost of the index** (measured in Claude's test environment, not on Loriynne's notebook): the file grows from 35.2 MB to 37.4 MB (about 6%), and inserting 50,000 orders took about 211 ms instead of 175 ms (about 20% slower).
-- **Limits.** One machine for the final timing, one database, one run of each version. A different SQLite version may choose another plan (for example, it may build an automatic index even for the original query); here the two versions tested (3.53.1 and 3.50.4) gave identical plans. The result concerns one local SQLite file; it says nothing about a distributed system, where the cost of moving data between sites would also matter (Aula 03).
+- **Cost of the index** (measured in Claude's test environment, not on Loriynne's notebook): the file grows from 35.2 MB to 37.4 MB (about 6%), and inserting 50,000 orders took about 211 ms instead of 175 ms (about 20% slower). The insert times were not saved to an output file; the file sizes match `shop.db` and `shop_indexed.db`.
+- **Limits.** One machine for the final timing, one database, one run of each version. A different SQLite version may choose another plan (for example, it may build an automatic index even for the original query); here the two versions tested (3.53.1 and 3.50.4) gave identical plans. This tests a single SQLite file only; it does not cover distribution, where moving data between sites also costs time (Lecture 03).
 
 ## Follow-ups
 
@@ -69,4 +69,4 @@ None were sent.
 
 ## What was changed by hand
 
-[Loriynne: nothing was changed in this run. Write here if you decide to keep a different version.]
+Nothing was changed by hand in this run.

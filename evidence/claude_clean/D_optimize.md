@@ -80,6 +80,8 @@ Within each run (ratios to the original, or to the rewrite where stated):
 
 Index build time: 314 ms and 415 ms.
 
+Note: `output_compare_run2.txt` appears to come from an earlier version of `compare.py` that printed only some plan lines.
+
 ## Checking the AI's claims
 
 Numbers are Loriynne's computer (run 1 / run 2 / run 3) first, Claude workspace in brackets.
@@ -104,4 +106,4 @@ Numbers are Loriynne's computer (run 1 / run 2 / run 3) first, Claude workspace 
 
 - One database, two machines (Loriynne's computer and the Claude workspace); the same pattern appeared on both, but the sizes of the effects differ (the index made the query 2.8 times slower on Loriynne's computer, 1.3 times slower in the Claude workspace), so the numbers depend on the machine.
 - Timings vary between runs: on Loriynne's computer run 2 was about twice as slow as runs 1 and 3 on every variant, and the NOT IN plus index variant changed rank between runs. Only comparisons inside one run are reliable, and two or three runs per machine is a small sample.
-- SQLite is single-site. This tests local query optimization only; distributed optimization (data localization, join ordering across sites, shipping cost) is not tested here (Aula 03).
+- SQLite is single-site. This tests local query optimization only; distributed optimization (data localization, join ordering across sites, shipping cost) is not tested here (Lecture 03).

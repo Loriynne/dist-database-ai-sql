@@ -2,7 +2,7 @@
 
 This folder replaces the earlier `evidence/claude/` as the main Claude evidence. The earlier files stay as a **reference version**: they were produced in the planning session, which already contained the project context, so they are not a clean test of the prompts.
 
-## How this run was done (read this before citing it)
+## How this run was done
 
 - **Model:** Claude Sonnet 5.5.
 - **Date:** 2026-12-04.

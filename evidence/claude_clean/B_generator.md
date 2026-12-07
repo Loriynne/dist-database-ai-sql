@@ -40,13 +40,13 @@ None were sent.
 | About 5% of customers never order | 5.00% |
 | Some optional columns contain NULL | Pass (phone 1,522; state 858; description 104) |
 | Totals consistent with items | Not applicable: this schema stores no order total |
-| Same data on every run (seed 42) | Pass (two runs give the same content) |
+| Same data on every run (seed 42) | Pass (Loriynne's rerun gave the same row counts, shares and SUM as the Claude workspace: `output_checks.txt` and `output_checks_loriynne.txt`) |
 
 Items per order average 3.04 (the spec said 1 to 6).
 
 Rerun on Loriynne's computer (2026-12-05): script ran unedited in 5.8 s and every row count, share and sum matched the Claude workspace exactly (`output_checks_loriynne.txt`).
 
-## What to say honestly
+## Limitations
 
 - The checks were written and run by the planning session, not by the agent that wrote the script. They are independent of the script's own printed checks.
 - The script is long (about 12 KB). Loriynne still has to read it and be able to explain how the skew (heavy customers, popular products) is produced.

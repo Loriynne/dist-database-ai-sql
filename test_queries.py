@@ -61,7 +61,7 @@ def main(path="queries_original.sql"):
     t = build_tiny()
     print("== tiny database ==")
     ok &= check("Q1 newest order first", [r[0] for r in run(t, Q["Q1"])], [3, 2, 5, 4, 1])
-    # 2025 by country: Canada = orders 1,2,4,5 -> 4 orders; Cancelled order 4 (60) is the ambiguity.
+    # 2025 by country: Canada = orders 1,2,4,5 -> 4 orders; order 4 (60.00) is cancelled and is the ambiguity.
     got2 = {r[0]: (r[1], r[2]) for r in run(t, Q["Q2"])}
     want2 = {"Canada": (3, 60.0)} if "cancelled" in Q["Q2"] else {"Canada": (4, 120.0)}
     ok &= check("Q2 country totals 2025", got2, want2)
@@ -69,7 +69,7 @@ def main(path="queries_original.sql"):
     got3 = [r[0] for r in run(t, Q["Q3"])]
     want3 = [3] if "cancelled" not in Q["Q3"] else [1]
     ok &= check("Q3 above-average spenders", got3, want3)
-    # Units: Book 10+1 = 11, Pen 10, Lamp 1+2 = 3  -> Book first.
+    # Units: Book 10+1 = 11, Pen 10, Lamp 1 (3 if cancelled order 4 is counted) -> Book first.
     ok &= check("Q4 best seller by quantity", run(t, Q["Q4"])[0][:3], (2, "Book", "Books"))
     got5 = run(t, Q["Q5"])
     ok &= check("Q5 months of 2025, no cancelled", got5, [("2025-01", 1), ("2025-02", 1), ("2025-12", 1)])
@@ -103,9 +103,12 @@ def main(path="queries_original.sql"):
     want = sorted([c for c, s in spent.items() if s > avg], key=lambda c: (-spent[c], c))
     ok &= check("Q3 vs python", [r[0] for r in run(con, Q["Q3"])], want)
 
+    skip_cancelled4 = "<> 'cancelled'" in Q["Q4"]
+    live = {o[0] for o in orders if o[3] != "cancelled"}
     qty = defaultdict(int)
-    for _, pid, q in items:
-        qty[pid] += q
+    for oid, pid, q in items:
+        if not skip_cancelled4 or oid in live:
+            qty[pid] += q
     want4 = sorted(qty, key=lambda p: (-qty[p], p))[:10]
     ok &= check("Q4 vs python", [r[0] for r in run(con, Q["Q4"])], want4)
 

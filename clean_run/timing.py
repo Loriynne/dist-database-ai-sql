@@ -22,7 +22,7 @@ def median_ms(con, sql, runs=5):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else "queries_final.sql"
+    path = sys.argv[1] if len(sys.argv) > 1 else "queries.sql"
     con = sqlite3.connect("shop.db")
     for name, sql in load_queries(path).items():
         med, _ = median_ms(con, sql)

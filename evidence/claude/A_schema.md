@@ -2,7 +2,7 @@
 
 - **Tool / model:** Claude (claude.ai), Claude Sonnet 5.5
 - **Date:** 2026-12-01
-- **Time spent:** [Loriynne: fill in your own time reviewing and re-running]
+- **Time spent:** about 2 min
 
 ## Prompt (exact text from the master plan)
 
@@ -35,9 +35,9 @@ None were sent.
 - `PRAGMA foreign_key_check` returns no rows after data load.
 - No extra indexes exist (`SELECT name FROM sqlite_master WHERE type='index'` shows only automatic ones).
 
-## What is weak or debatable (use in Part C and Q&A)
+## What is weak or debatable
 
-- `customers.city` and `customers.country`: a city determines its country in practice, which is a transitive dependency, so strict 3NF would use a separate `cities` or `locations` table. I kept them together because a city name can repeat across countries and the project only needs four tables. State this honestly if asked about 3NF.
+- `customers.city` and `customers.country`: a city determines its country in practice, which is a transitive dependency, so strict 3NF would use a separate `cities` or `locations` table. We kept them together because a city name can repeat across countries and the project only needs four tables.
 - `products.category` is plain text, not a separate `categories` table. Query 4 needs the category, so this keeps it a single join. Acceptable in 3NF (category depends on the product key), but not the only design.
 - Money is stored as `REAL`. That is simple but floating point can drift in sums; cents as `INTEGER` is the safer design. We compare totals with a 0.005 tolerance.
 - The `CHECK` on dates only checks the text pattern `YYYY-MM-DD`, not that the date is real.
@@ -45,4 +45,4 @@ None were sent.
 
 ## What was changed by hand
 
-[Loriynne: nothing was changed in this run. If you change anything after reading it, write it here.]
+Nothing was changed by hand in this run.

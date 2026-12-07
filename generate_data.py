@@ -49,7 +49,7 @@ def main():
     con.execute("PRAGMA foreign_keys = ON")
     with open(SCHEMA_FILE, encoding="utf-8") as f:
         con.executescript(f.read())
-    con.execute("PRAGMA foreign_keys = ON")  # executescript may reset per-connection state
+    con.execute("PRAGMA foreign_keys = ON")
 
     # ---- customers -------------------------------------------------------
     customers = []

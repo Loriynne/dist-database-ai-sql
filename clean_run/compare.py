@@ -1,10 +1,11 @@
-import sqlite3, sys, statistics, time
+import platform, sqlite3, sys, statistics, time
 sys.path.insert(0, ".")
 from timing import load_queries, median_ms
 orig = load_queries("queries.sql")["Q4"]
 opt = load_queries("queries_optimized.sql")
 IDX = "CREATE INDEX idx_order_items_product_covering ON order_items (product_id, order_id, quantity);"
 con = sqlite3.connect("shop.db")
+print("Python %s, SQLite %s" % (platform.python_version(), sqlite3.sqlite_version))
 con.execute("DROP INDEX IF EXISTS idx_order_items_product_covering")
 base = sorted(con.execute(orig).fetchall())
 def same(sql): return sorted(con.execute(sql).fetchall()) == base

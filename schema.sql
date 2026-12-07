@@ -1,4 +1,4 @@
--- Online shop schema (SQLite), third normal form.
+-- Online shop schema (SQLite), close to third normal form (city and country are stored together).
 -- Only indexes implied by PRIMARY KEY and UNIQUE are present (no extra indexes).
 
 PRAGMA foreign_keys = ON;
@@ -27,7 +27,7 @@ CREATE TABLE orders (
     customer_id   INTEGER NOT NULL REFERENCES customers(customer_id),
     order_date    TEXT NOT NULL CHECK (order_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
     status        TEXT NOT NULL CHECK (status IN ('pending', 'shipped', 'delivered', 'cancelled')),
-    shipped_date  TEXT,                         -- NULL while pending or cancelled
+    shipped_date  TEXT,                         -- NULL while pending or cancelled (about 1% of delivered orders are also NULL on purpose)
     total_amount  REAL NOT NULL CHECK (total_amount >= 0)   -- sum of quantity * unit_price of its items
 );
 
