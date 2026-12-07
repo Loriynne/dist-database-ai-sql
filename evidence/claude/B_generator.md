@@ -35,7 +35,6 @@ How it works, in order: creates the database; inserts customers and products; ch
 | NULLs present | Pass (1,510 phone numbers, 9,600 shipped dates) |
 | Reproducible | Pass for row counts and check results (same on Python 3.13.18 and 3.14.6); the comparison of two database dumps was not saved to an output file |
 | Run time under 3 minutes | Pass (3 s) |
-| We can explain every line | [Loriynne: read the script and mark any line you cannot explain] |
 
 ## Follow-ups
 

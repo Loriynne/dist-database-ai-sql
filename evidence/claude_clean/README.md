@@ -26,7 +26,3 @@ This folder replaces the earlier `evidence/claude/` as the main Claude evidence.
 - Different schema: 6 tables (adds `addresses` and `categories`), prices in integer cents, no stored order total, five statuses (adds `paid`).
 - Different slowest query: Q4 (top-10 products), not the anti-join. The LEFT JOIN anti-join was fast because SQLite built an automatic covering index and a Bloom filter on its own.
 - The same pattern appeared in both runs: the AI's first queries were correct, and the main performance advice needed testing. In this run the advice to add a covering index made the query slower.
-
-## Still to do by a person
-
-- Read the code (`generate_data.py` and the six queries) so every part can be explained.

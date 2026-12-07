@@ -52,8 +52,8 @@ The questions are ambiguous and the AI chose an interpretation, stating it in it
 
 - **Q1 and Q2:** "city" and "country" come from the order's shipping address, not from a customer field.
 - **Q2 and Q3:** cancelled orders were excluded, although the question did not say so (Q5 did).
-- **Q3:** "the average customer" was read as the average spend among customers who bought in 2025, not among all 5,000 customers. This changes the result: 776 customers are above the average of buyers, 1,184 would be above the average over all 5,000 customers (checked in the Claude workspace).
-- **Q3:** including cancelled orders would give 779 instead of 776.
+- **Q3:** "the average customer" was read as the average spend among customers who bought in 2025, not among all 5,000 customers. This changes the result: 776 customers are above the average of buyers, 1,184 would be above the average over all 5,000 customers (reproduced with `clean_run/q3_variants.py`, output in `clean_run/output_q3_variants.txt`).
+- **Q3:** including cancelled orders would give 779 instead of 776 (same script).
 - **Q4:** cancelled orders were excluded here too.
 - **Q5:** months with no orders do not appear (all 12 months have orders in this data, checked).
 - **Dates:** the answers used `>= '2025-01-01' AND < '2026-01-01'`, which is correct for text dates with a time part; `BETWEEN ... '2025-12-31'` would have lost the last day.

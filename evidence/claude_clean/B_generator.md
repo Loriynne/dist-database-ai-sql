@@ -49,4 +49,3 @@ Rerun on Loriynne's computer (2026-12-05): script ran unedited in 5.8 s and ever
 ## Limitations
 
 - The checks were written and run by the planning session, not by the agent that wrote the script. They are independent of the script's own printed checks.
-- The script is long (about 12 KB). Loriynne still has to read it and be able to explain how the skew (heavy customers, popular products) is produced.

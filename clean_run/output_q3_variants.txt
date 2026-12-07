@@ -1,0 +1,9 @@
+A) cancelled excluded, average over buyers (Claude's reading, = Q3 in queries.sql)
+   buyers=3965  customers=5000  average=2906.14  customers above average=776
+
+B) cancelled excluded, average over all customers
+   buyers=3965  customers=5000  average=2304.57  customers above average=1184
+
+C) cancelled included, average over buyers
+   buyers=3967  customers=5000  average=2963.17  customers above average=779
+

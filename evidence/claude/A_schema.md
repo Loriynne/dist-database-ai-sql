@@ -42,7 +42,3 @@ None were sent.
 - Money is stored as `REAL`. That is simple but floating point can drift in sums; cents as `INTEGER` is the safer design. We compare totals with a 0.005 tolerance.
 - The `CHECK` on dates only checks the text pattern `YYYY-MM-DD`, not that the date is real.
 - No index on `orders.customer_id`, even though it is a foreign key. That was required by the prompt, and it is exactly what makes Query 6 slow (see D_optimize.md).
-
-## What was changed by hand
-
-Minor change in the code
