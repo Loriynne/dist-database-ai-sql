@@ -1,0 +1,36 @@
+Q1  median     176.1 ms
+       SCAN o
+       SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH a USING INTEGER PRIMARY KEY (rowid=?)
+       USE TEMP B-TREE FOR ORDER BY
+Q2  median     136.2 ms
+       SCAN oi
+       SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH a USING INTEGER PRIMARY KEY (rowid=?)
+       USE TEMP B-TREE FOR GROUP BY
+       USE TEMP B-TREE FOR count(DISTINCT)
+       USE TEMP B-TREE FOR ORDER BY
+Q3  median     123.1 ms
+       MATERIALIZE spend
+       SCAN oi
+       SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+       USE TEMP B-TREE FOR GROUP BY
+       SCAN s
+       SCALAR SUBQUERY 2
+       SCAN spend
+       SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+       USE TEMP B-TREE FOR ORDER BY
+Q4  median     611.1 ms
+       SCAN oi
+       SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH cat USING INTEGER PRIMARY KEY (rowid=?)
+       USE TEMP B-TREE FOR GROUP BY
+       USE TEMP B-TREE FOR ORDER BY
+Q5  median      35.3 ms
+       SCAN orders
+       USE TEMP B-TREE FOR GROUP BY
+Q6  median     181.2 ms
+       SCAN c
+       BLOOM FILTER ON o (customer_id=?)
+       SEARCH o USING AUTOMATIC COVERING INDEX (customer_id=?) LEFT-JOIN

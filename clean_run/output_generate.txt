@@ -1,0 +1,16 @@
+Row counts:
+  customers        5,000
+  addresses        6,923
+  categories          10
+  products           500
+  orders         200,000
+  order_items    607,754
+
+Sanity checks:
+  FK violations:            0
+  Orders from top-10% custs: 50.1%
+  Items in top-20 products:  28.9%
+  Cancelled orders:          2.0%
+  Customers with no orders:  5.0%
+
+Done in 3.9s

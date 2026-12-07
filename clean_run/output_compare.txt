@@ -1,0 +1,53 @@
+index build: 314 ms
+original                        543.7 ms  same rows: True
+       SCAN oi
+       SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH cat USING INTEGER PRIMARY KEY (rowid=?)
+       USE TEMP B-TREE FOR GROUP BY
+       USE TEMP B-TREE FOR ORDER BY
+rewrite                         301.1 ms  same rows: True
+       CO-ROUTINE t
+       SCAN oi USING INDEX sqlite_autoindex_order_items_1
+       SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+       USE TEMP B-TREE FOR GROUP BY
+       USE TEMP B-TREE FOR ORDER BY
+       SCAN t
+       SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH cat USING INTEGER PRIMARY KEY (rowid=?)
+NOT IN variant                  369.5 ms  same rows: True
+       CO-ROUTINE t
+       SCAN oi
+       LIST SUBQUERY 1
+       SCAN orders
+       CREATE BLOOM FILTER
+       USE TEMP B-TREE FOR GROUP BY
+       USE TEMP B-TREE FOR ORDER BY
+       SCAN t
+       SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH cat USING INTEGER PRIMARY KEY (rowid=?)
+original + covering index       699.0 ms  same rows: True
+       SCAN oi USING COVERING INDEX idx_order_items_product_covering
+       SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH cat USING INTEGER PRIMARY KEY (rowid=?)
+       USE TEMP B-TREE FOR GROUP BY
+       USE TEMP B-TREE FOR ORDER BY
+rewrite + covering index        446.7 ms  same rows: True
+       CO-ROUTINE t
+       SCAN oi USING COVERING INDEX idx_order_items_product_covering
+       SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+       USE TEMP B-TREE FOR ORDER BY
+       SCAN t
+       SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH cat USING INTEGER PRIMARY KEY (rowid=?)
+NOT IN + covering index         159.8 ms  same rows: True
+       CO-ROUTINE t
+       SCAN oi USING COVERING INDEX idx_order_items_product_covering
+       LIST SUBQUERY 1
+       SCAN orders
+       CREATE BLOOM FILTER
+       USE TEMP B-TREE FOR ORDER BY
+       SCAN t
+       SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+       SEARCH cat USING INTEGER PRIMARY KEY (rowid=?)

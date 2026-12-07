@@ -1,0 +1,16 @@
+== tiny database ==
+Q1 newest first, shipping city       PASS
+Q2 country, orders, revenue          PASS
+Q3 above-average spenders            PASS
+Q4 best sellers                      PASS
+Q5 months 2025                       PASS
+Q6 never ordered                     PASS
+== full database ==
+Q1 vs python                         PASS
+Q2 vs python                         PASS
+Q3 vs python (set of customers)      PASS
+Q4 vs python                         PASS
+Q4 category names                    PASS
+Q5 vs python                         PASS
+Q6 vs python                         PASS
+ALL PASS

@@ -1,0 +1,11 @@
+index build: 415 ms
+original                        549.9 ms  same rows: True
+rewrite                         316.4 ms  same rows: True
+       SCAN oi USING INDEX sqlite_autoindex_order_items_1
+NOT IN variant                  301.6 ms  same rows: True
+original + covering index       741.4 ms  same rows: True
+       SCAN oi USING COVERING INDEX idx_order_items_product_covering
+rewrite + covering index        518.2 ms  same rows: True
+       SCAN oi USING COVERING INDEX idx_order_items_product_covering
+NOT IN + covering index         160.4 ms  same rows: True
+       SCAN oi USING COVERING INDEX idx_order_items_product_covering

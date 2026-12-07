@@ -1,0 +1,15 @@
+Row counts: {'customers': 5000, 'addresses': 6923, 'categories': 10, 'products': 500, 'orders': 200000, 'order_items': 607754}
+foreign_key_check rows: 0
+impossible values: price<0 0 | qty<=0 0 | unit price<0 0
+order dates outside 2022-01-01..2026-10-31: 0
+orders before the customer's created_at: 0
+orders shipped to another customer's address: 0
+orders with no items: 0
+share of orders from top 500 customers (10%): 50.1%
+share of items from top 20 products: 28.9%
+items per order (average): 3.04
+cancelled share: 2.01%
+customers with no orders: 5.00%
+NULLs: phone 1522 | state 858 | description 104
+extra indexes (non-auto): []
+SUM(quantity*unit_price_cents): 4208116718
