@@ -80,7 +80,7 @@ module in an in-memory SQLite database.
 | NOT NULL constraint | PASS |
 | CHECK constraint tests | PASS |
 | Foreign key enforcement test | PASS |
-| Third normal form | PASS - design review |
+| Third normal form | Checked by reading the design only (no automated test) |
 | No unnecessary indexes | PASS |
 
 ### Schema Execution Output

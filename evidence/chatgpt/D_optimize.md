@@ -184,6 +184,8 @@ Optimized query with index:
 
 - Index creation time: 186.017 ms
 - Reported performance speedup: 814.06x
+
+Note on the two comparisons. The 3,712.725 ms to 4.561 ms (814.06x) figures above are from ChatGPT's own run in this prompt, where the original and the optimized query were timed one after the other. The report and `combined_comparison_results.txt` use a separate, controlled run (`compare_both_tools.py`), in which the six versions of the anti-join (NOT EXISTS, NOT IN, LEFT JOIN, each with and without the index) were timed on one computer: NOT EXISTS without the index 3,781.660 ms and with the index 1.594 ms (2,373.10x). Both are medians of 4 runs after discarding the first, but they are different runs, so the absolute times differ; the conclusion is the same (the index is what makes the query fast).
 - Execution time reduction: 99.88%
 - All results identical: True
 

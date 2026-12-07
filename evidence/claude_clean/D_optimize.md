@@ -48,7 +48,7 @@ None were sent.
 
 Same rows as the original: **True for all six variants**, on both machines. Median of 4 runs after discarding the first.
 
-**Loriynne's computer** (Windows, Python 3.14.6, SQLite 3.50.4 as recorded on 2026-12-02 on the same computer; the data are identical to the Claude workspace: same row counts and same `SUM(quantity*unit_price_cents)` = 4,208,116,718). Outputs: `output_compare_loriynne.txt` (run 1), `output_compare_loriynne_run2.txt` (run 2) and `output_compare_loriynne_run3.txt` (run 3).
+**Loriynne's computer** (Windows; the Python and SQLite versions of these runs were not saved with the outputs; the data are identical to the Claude workspace: same row counts and same `SUM(quantity*unit_price_cents)` = 4,208,116,718). Outputs: `output_compare_loriynne.txt` (run 1), `output_compare_loriynne_run2.txt` (run 2) and `output_compare_loriynne_run3.txt` (run 3).
 
 | Variant | Run 1 | Run 2 | Run 3 |
 | --- | --- | --- | --- |

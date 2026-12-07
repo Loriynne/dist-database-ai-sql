@@ -51,14 +51,14 @@ Both AI tools generated six executable SQL queries.
 ChatGPT's original Q2 included cancelled orders in
 the order count but excluded them from revenue.
 
-Claude's original Q2 and Q3 included cancelled orders
-in revenue and customer spending calculations.
+Claude's original Q2, Q3 and Q4 included cancelled orders
+in revenue, customer spending and units sold calculations.
 
 These differences resulted from ambiguity in the
 original natural-language questions.
 
 ChatGPT's Q2 was corrected through a follow-up prompt.
-Claude's Q2 and Q3 were corrected manually.
+Claude's Q2, Q3 and Q4 were corrected manually.
 
 All final queries passed their respective correctness
 tests. The original ChatGPT queries passed five of

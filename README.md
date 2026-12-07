@@ -75,7 +75,7 @@ python evidence/chatgpt/compare_both_tools.py
 
 ## Versions
 
-- Claude side: Loriynne's computer, Windows, Python 3.14.6, SQLite 3.50.4.
+- Claude side: Loriynne's computer (Windows). The Python and SQLite versions of her runs were not saved with the outputs.
 - ChatGPT side and the combined comparison: Sammani's computer, Windows, Python 3.13.5, SQLite 3.49.1.
 
 Absolute times differ between machines and only compare within one machine. A different Python version can change the random numbers: after building the database on a new machine, check that the row counts and `SELECT SUM(quantity*unit_price_cents) FROM order_items` (clean run, expected 4208116718) match before comparing timings.

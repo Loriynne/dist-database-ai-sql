@@ -44,7 +44,7 @@ None were sent.
 
 Items per order average 3.04 (the spec said 1 to 6).
 
-Rerun on Loriynne's computer (2026-12-05): script ran unedited in 5.8 s and every row count, share and sum matched the Claude workspace exactly (`output_checks_loriynne.txt`).
+Rerun on Loriynne's computer (2026-12-05): script ran unedited and every row count, share and sum matched the Claude workspace exactly (`output_checks_loriynne.txt`).
 
 ## Limitations
 
